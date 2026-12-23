@@ -1,0 +1,23 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": null,
+  "buildCommand": null,
+  "installCommand": null,
+  "outputDirectory": null,
+  "trailingSlash": false,
+  "rewrites": [{ "source": "/send.php", "destination": "/api/send" }],
+  "redirects": [
+    { "source": "/about-us", "destination": "/#studio", "permanent": true },
+    { "source": "/projects", "destination": "/#projects", "permanent": true },
+    { "source": "/contact", "destination": "/#contact", "permanent": true },
+    { "source": "/d5-agrini-residence", "destination": "/#d5", "permanent": true },
+    { "source": "/arogya-garden", "destination": "/#arogya", "permanent": true },
+    { "source": "/farm-house-at-gobi", "destination": "/#gobi", "permanent": true },
+    { "source": "/residence-at-vadipatti", "destination": "/#vadipatti", "permanent": true }
+  ],
+  "headers": [
+    { "source": "/(.*)", "headers": [{ "key": "X-Content-Type-Options", "value": "nosniff" }, { "key": "Referrer-Policy", "value": "strict-origin-when-cross-origin" }] },
+    { "source": "/assets/img/(.*)", "headers": [{ "key": "Cache-Control", "value": "public, max-age=15552000" }] },
+    { "source": "/assets/fonts/(.*)", "headers": [{ "key": "Cache-Control", "value": "public, max-age=31536000" }] }
+  ]
+}

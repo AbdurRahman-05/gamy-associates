@@ -1,0 +1,7 @@
+# js/main.js is already built, so Vercel only serves files and runs api/
+src
+package.json
+README.md
+send.php
+.htaccess
+*.zip
