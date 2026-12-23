@@ -1,0 +1,7 @@
+{
+  "name": "gamy-associates-site",
+  "private": true,
+  "scripts": { "build": "esbuild src/main.js --bundle --minify --format=iife --target=es2020 --outfile=js/main.js" },
+  "dependencies": { "lenis": "1.1.18", "three": "0.170.0" },
+  "devDependencies": { "esbuild": "0.28.2" }
+}

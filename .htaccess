@@ -1,0 +1,38 @@
+Options -Indexes
+ErrorDocument 404 /404.html
+RewriteEngine On
+RewriteCond %{HTTPS} off
+RewriteRule ^ https://gamyassociates.com%{REQUEST_URI} [R=301,L]
+RewriteCond %{HTTP_HOST} ^www\. [NC]
+RewriteRule ^ https://gamyassociates.com%{REQUEST_URI} [R=301,L]
+
+# pages of the previous website
+RewriteRule ^about-us/?$ /#studio [R=301,NE,L]
+RewriteRule ^projects/?$ /#projects [R=301,NE,L]
+RewriteRule ^contact/?$ /#contact [R=301,NE,L]
+RewriteRule ^d5-agrini-residence/?$ /#d5 [R=301,NE,L]
+RewriteRule ^arogya-garden/?$ /#arogya [R=301,NE,L]
+RewriteRule ^farm-house-at-gobi/?$ /#gobi [R=301,NE,L]
+RewriteRule ^residence-at-vadipatti/?$ /#vadipatti [R=301,NE,L]
+# leftover template pages: tell search engines they are gone
+RewriteRule ^(.+-copy|blog-post[0-9]*|blog-list|press)/?$ - [G,L]
+
+AddType image/webp .webp
+AddType font/woff2 .woff2
+<IfModule mod_deflate.c>
+AddOutputFilterByType DEFLATE text/html text/css application/javascript text/javascript application/json image/svg+xml
+</IfModule>
+<IfModule mod_expires.c>
+ExpiresActive On
+ExpiresByType image/webp "access plus 6 months"
+ExpiresByType image/png "access plus 6 months"
+ExpiresByType font/woff2 "access plus 1 year"
+ExpiresByType text/css "access plus 1 day"
+ExpiresByType application/javascript "access plus 1 day"
+ExpiresByType text/javascript "access plus 1 day"
+ExpiresByType text/html "access plus 0 seconds"
+</IfModule>
+<IfModule mod_headers.c>
+Header set X-Content-Type-Options "nosniff"
+Header set Referrer-Policy "strict-origin-when-cross-origin"
+</IfModule>
