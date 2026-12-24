@@ -12,7 +12,7 @@ export async function POST(request) {
 
   const field = (k, max) => { const v = form.get(k); return typeof v === 'string' ? v.slice(0, max).trim() : ''; };
   const line = (k, max) => field(k, max).replace(/[\r\n\t]+/g, ' ');
-  const name = line('name', 80), phone = line('phone', 20), email = line('email', 120), type = line('type', 40), message = field('message', 3000);
+  const name = line('name', 80), lastName = line('last_name', 80), fullName = [name, lastName].filter(Boolean).join(' '), phone = line('phone', 20), email = line('email', 120), type = line('type', 40), message = field('message', 3000);
   if (!name || !/^[0-9+()\-\s]{6,20}$/.test(phone)) return reply(422, false);
   if (email && !/^[^\s@<>,;"]+@[^\s@<>,;"]+\.[^\s@<>,;"]+$/.test(email)) return reply(422, false);
 
@@ -25,8 +25,8 @@ export async function POST(request) {
       body: JSON.stringify({
         from: process.env.MAIL_FROM || 'Gamy Associates website <onboarding@resend.dev>',
         to: [TO],
-        subject: `Website enquiry: ${type}, ${name}`,
-        text: `Name: ${name}\nPhone: ${phone}\nEmail: ${email || 'not given'}\nNeed: ${type}\n\n${message}\n`,
+        subject: `Website enquiry: ${type}, ${fullName}`,
+        text: `Name: ${fullName}\nPhone: ${phone}\nEmail: ${email || 'not given'}\nNeed: ${type}\n\n${message}\n`,
         ...(email && { reply_to: email }),
       }),
       signal: AbortSignal.timeout(8000),

@@ -198,7 +198,7 @@ requestAnimationFrame(frame);
 
 // ---------- contact
 const form = $('#form'), note = $('.note');
-const text = () => { const f = new FormData(form); return ['name', 'phone', 'email', 'type', 'message'].filter(k => f.get(k)).map(k => ({ name: 'Name', phone: 'Phone', email: 'Email', type: 'Need', message: 'Project' }[k] + ': ' + f.get(k))).join('\n'); };
+const text = () => { const f = new FormData(form); return ['name', 'last_name', 'phone', 'email', 'type', 'message'].filter(k => f.get(k)).map(k => ({ name: 'Name', last_name: 'Last name', phone: 'Phone', email: 'Email', type: 'Need', message: 'Project' }[k] + ': ' + f.get(k))).join('\n'); };
 form.addEventListener('submit', async e => {
   e.preventDefault();
   const b = $('[type=submit]', form); b.disabled = true; note.textContent = 'Sending your enquiry.';
